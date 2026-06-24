@@ -1,0 +1,125 @@
+import { supabase } from './supabase'
+import type { Course, Guide } from './types'
+
+// ── Cursos ───────────────────────────────────────────────────────────────────
+
+export async function listCourses(): Promise<Course[]> {
+  const { data, error } = await supabase
+    .from('courses')
+    .select('*, guides(count)')
+    .order('sort_order', { ascending: true })
+    .order('created_at', { ascending: true })
+  if (error) throw error
+  return (data ?? []).map(({ guides, ...course }) => ({
+    ...(course as Course),
+    guide_count: Array.isArray(guides) ? (guides[0]?.count ?? 0) : 0,
+  }))
+}
+
+export async function getCourse(slug: string): Promise<Course | null> {
+  const { data, error } = await supabase
+    .from('courses')
+    .select('*')
+    .eq('slug', slug)
+    .maybeSingle()
+  if (error) throw error
+  return data
+}
+
+export async function createCourse(
+  input: Pick<Course, 'title' | 'description' | 'icon' | 'accent'> & { slug: string },
+): Promise<Course> {
+  const { data, error } = await supabase
+    .from('courses')
+    .insert(input)
+    .select('*')
+    .single()
+  if (error) throw error
+  return data
+}
+
+export async function updateCourse(
+  id: string,
+  patch: Partial<Pick<Course, 'title' | 'description' | 'icon' | 'accent' | 'sort_order'>>,
+): Promise<Course> {
+  const { data, error } = await supabase
+    .from('courses')
+    .update(patch)
+    .eq('id', id)
+    .select('*')
+    .single()
+  if (error) throw error
+  return data
+}
+
+export async function deleteCourse(id: string): Promise<void> {
+  const { error } = await supabase.from('courses').delete().eq('id', id)
+  if (error) throw error
+}
+
+// ── Guías de estudio ───────────────────────────────────────────────────────────
+
+export async function listGuides(courseId: string): Promise<Guide[]> {
+  const { data, error } = await supabase
+    .from('guides')
+    .select('*')
+    .eq('course_id', courseId)
+    .order('sort_order', { ascending: true })
+    .order('created_at', { ascending: true })
+  if (error) throw error
+  return data ?? []
+}
+
+export async function getGuide(courseId: string, slug: string): Promise<Guide | null> {
+  const { data, error } = await supabase
+    .from('guides')
+    .select('*')
+    .eq('course_id', courseId)
+    .eq('slug', slug)
+    .maybeSingle()
+  if (error) throw error
+  return data
+}
+
+export type GuideInput = Pick<Guide, 'title' | 'summary' | 'content'> & {
+  slug: string
+  tags: string[]
+  course_id: string
+}
+
+export async function createGuide(input: GuideInput): Promise<Guide> {
+  const { data, error } = await supabase.from('guides').insert(input).select('*').single()
+  if (error) throw error
+  return data
+}
+
+export async function updateGuide(
+  id: string,
+  patch: Partial<Pick<Guide, 'title' | 'summary' | 'content' | 'slug' | 'tags' | 'sort_order'>>,
+): Promise<Guide> {
+  const { data, error } = await supabase
+    .from('guides')
+    .update({ ...patch, updated_at: new Date().toISOString() })
+    .eq('id', id)
+    .select('*')
+    .single()
+  if (error) throw error
+  return data
+}
+
+export async function deleteGuide(id: string): Promise<void> {
+  const { error } = await supabase.from('guides').delete().eq('id', id)
+  if (error) throw error
+}
+
+// ── Utilidades ─────────────────────────────────────────────────────────────────
+
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '') // quita acentos (marcas diacríticas combinadas)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)+/g, '')
+    .slice(0, 60)
+}
