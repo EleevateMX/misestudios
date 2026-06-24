@@ -4,15 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Paleta institucional UVM (azul + acento dorado). Centralizada: ajusta aquí.
-        uvm: {
+        // Paleta de marca (azul + acento dorado). Centralizada: ajusta aquí.
+        brand: {
           50: '#eef5fc',
           100: '#d9e8f7',
           200: '#b3d0ef',
           300: '#80aee0',
           400: '#4a86cf',
           500: '#2767b4',
-          600: '#00529b', // Azul UVM principal
+          600: '#00529b', // Azul principal
           700: '#013f78',
           800: '#042f59',
           900: '#07223f',

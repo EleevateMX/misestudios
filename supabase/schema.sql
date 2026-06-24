@@ -27,6 +27,8 @@ create table if not exists public.guides (
   summary     text,
   content     text not null default '',
   tags        text[] not null default '{}',
+  flashcards  jsonb not null default '[]'::jsonb,
+  quiz        jsonb not null default '[]'::jsonb,
   sort_order  int  not null default 0,
   created_by  uuid default auth.uid() references auth.users (id) on delete set null,
   created_at  timestamptz not null default now(),
@@ -35,6 +37,10 @@ create table if not exists public.guides (
 );
 
 create index if not exists guides_course_id_idx on public.guides (course_id);
+
+-- Material de memorización (añade las columnas en instalaciones ya existentes).
+alter table public.guides add column if not exists flashcards jsonb not null default '[]'::jsonb;
+alter table public.guides add column if not exists quiz       jsonb not null default '[]'::jsonb;
 
 -- ── updated_at automático en guías ──────────────────────────────────────────
 

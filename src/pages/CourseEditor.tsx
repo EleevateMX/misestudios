@@ -87,12 +87,12 @@ export default function CourseEditor() {
     <div className="mx-auto max-w-2xl animate-fade-in">
       <Link
         to={backTo}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-uvm-700"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-brand-700"
       >
         <ArrowLeft className="h-4 w-4" /> Volver
       </Link>
 
-      <h1 className="mt-4 text-2xl font-extrabold text-uvm-900">
+      <h1 className="mt-4 text-2xl font-extrabold text-brand-900">
         {isEdit ? 'Editar curso' : 'Nuevo curso'}
       </h1>
 
@@ -140,7 +140,7 @@ export default function CourseEditor() {
                   key={ic}
                   onClick={() => setIcon(ic)}
                   className={`flex h-9 w-9 items-center justify-center rounded-lg text-lg transition ${
-                    icon === ic ? 'bg-uvm-100 ring-2 ring-uvm-500' : 'bg-slate-100 hover:bg-slate-200'
+                    icon === ic ? 'bg-brand-100 ring-2 ring-brand-500' : 'bg-slate-100 hover:bg-slate-200'
                   }`}
                 >
                   {ic}
@@ -185,7 +185,7 @@ export default function CourseEditor() {
               {icon}
             </div>
             <div>
-              <p className="font-bold text-uvm-900">{title || 'Título del curso'}</p>
+              <p className="font-bold text-brand-900">{title || 'Título del curso'}</p>
               <p className="text-sm text-slate-500">{description || 'Descripción…'}</p>
             </div>
           </div>

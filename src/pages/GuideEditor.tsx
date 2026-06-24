@@ -133,17 +133,17 @@ export default function GuideEditor() {
     <div className="mx-auto max-w-3xl animate-fade-in">
       <Link
         to={backTo}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-uvm-700"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-brand-700"
       >
         <ArrowLeft className="h-4 w-4" /> Volver
       </Link>
 
-      <h1 className="mt-4 text-2xl font-extrabold text-uvm-900">
+      <h1 className="mt-4 text-2xl font-extrabold text-brand-900">
         {isEdit ? 'Editar guía' : 'Nueva guía de estudio'}
       </h1>
       {course && (
         <p className="mt-1 text-sm text-slate-500">
-          En el curso <span className="font-semibold text-uvm-700">{course.title}</span>
+          En el curso <span className="font-semibold text-brand-700">{course.title}</span>
         </p>
       )}
 
@@ -211,7 +211,7 @@ export default function GuideEditor() {
                 type="button"
                 onClick={() => setTab('edit')}
                 className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-sm font-medium transition ${
-                  tab === 'edit' ? 'bg-white text-uvm-700 shadow-sm' : 'text-slate-500'
+                  tab === 'edit' ? 'bg-white text-brand-700 shadow-sm' : 'text-slate-500'
                 }`}
               >
                 <Pencil className="h-3.5 w-3.5" /> Editar
@@ -220,7 +220,7 @@ export default function GuideEditor() {
                 type="button"
                 onClick={() => setTab('preview')}
                 className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-sm font-medium transition ${
-                  tab === 'preview' ? 'bg-white text-uvm-700 shadow-sm' : 'text-slate-500'
+                  tab === 'preview' ? 'bg-white text-brand-700 shadow-sm' : 'text-slate-500'
                 }`}
               >
                 <Eye className="h-3.5 w-3.5" /> Vista previa

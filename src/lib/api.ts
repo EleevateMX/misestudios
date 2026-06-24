@@ -1,5 +1,5 @@
 import { supabase } from './supabase'
-import type { Course, Guide } from './types'
+import type { Course, Guide, Flashcard, QuizQuestion } from './types'
 import seedData from '../data/seed.json'
 
 // ── Cursos ───────────────────────────────────────────────────────────────────
@@ -86,6 +86,8 @@ export type GuideInput = Pick<Guide, 'title' | 'summary' | 'content'> & {
   slug: string
   tags: string[]
   course_id: string
+  flashcards?: Flashcard[]
+  quiz?: QuizQuestion[]
 }
 
 export async function createGuide(input: GuideInput): Promise<Guide> {
@@ -96,7 +98,9 @@ export async function createGuide(input: GuideInput): Promise<Guide> {
 
 export async function updateGuide(
   id: string,
-  patch: Partial<Pick<Guide, 'title' | 'summary' | 'content' | 'slug' | 'tags' | 'sort_order'>>,
+  patch: Partial<
+    Pick<Guide, 'title' | 'summary' | 'content' | 'slug' | 'tags' | 'sort_order' | 'flashcards' | 'quiz'>
+  >,
 ): Promise<Guide> {
   const { data, error } = await supabase
     .from('guides')
@@ -145,6 +149,8 @@ export async function seedInitialContent(): Promise<Course> {
       summary: g.summary,
       content: g.content,
       tags: g.tags,
+      flashcards: g.flashcards,
+      quiz: g.quiz,
     })
   }
 

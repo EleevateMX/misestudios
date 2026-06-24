@@ -31,9 +31,9 @@ export default function Navbar() {
           <button
             onClick={() => setMenuOpen((v) => !v)}
             onBlur={() => setTimeout(() => setMenuOpen(false), 150)}
-            className="flex items-center gap-2 rounded-full border border-slate-200 py-1 pl-1 pr-2.5 text-sm font-medium text-slate-700 transition hover:border-uvm-300 hover:bg-uvm-50"
+            className="flex items-center gap-2 rounded-full border border-slate-200 py-1 pl-1 pr-2.5 text-sm font-medium text-slate-700 transition hover:border-brand-300 hover:bg-brand-50"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-uvm-600 text-sm font-bold text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
               {initial}
             </span>
             <ChevronDown className="h-4 w-4 text-slate-400" />
@@ -42,7 +42,7 @@ export default function Navbar() {
           {menuOpen && (
             <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card-hover animate-fade-in">
               <div className="border-b border-slate-100 px-4 py-3">
-                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-uvm-500">
+                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brand-500">
                   <GraduationCap className="h-3.5 w-3.5" /> Sesión iniciada
                 </p>
                 <p className="mt-0.5 truncate text-sm font-medium text-slate-800">{user?.email}</p>

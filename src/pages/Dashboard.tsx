@@ -40,7 +40,7 @@ export default function Dashboard() {
     <div className="animate-fade-in">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-uvm-900">Mis cursos</h1>
+          <h1 className="text-3xl font-extrabold text-brand-900">Mis cursos</h1>
           <p className="mt-1 text-slate-500">
             Tus materias y guías de estudio, listas para repasar.
           </p>
@@ -95,7 +95,7 @@ export default function Dashboard() {
                     <span>{course.icon || '📘'}</span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-lg font-bold text-uvm-900 group-hover:text-uvm-700">
+                    <h2 className="truncate text-lg font-bold text-brand-900 group-hover:text-brand-700">
                       {course.title}
                     </h2>
                     {course.description && (
@@ -111,7 +111,7 @@ export default function Dashboard() {
                     {course.guide_count ?? 0}{' '}
                     {course.guide_count === 1 ? 'guía' : 'guías'}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-uvm-600 opacity-0 transition group-hover:opacity-100">
+                  <span className="inline-flex items-center gap-1 font-semibold text-brand-600 opacity-0 transition group-hover:opacity-100">
                     Abrir <ArrowRight className="h-4 w-4" />
                   </span>
                 </div>

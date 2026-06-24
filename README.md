@@ -1,9 +1,8 @@
-# 📚 Mis Estudios · Guías de estudio (UVM)
+# 📚 Mis Estudios · Guías de estudio
 
 Plataforma web **privada** (acceso por login) para organizar apuntes y guías de
-estudio por curso. Pensada para repaso personal, con la identidad visual de la
-**Universidad del Valle de México** (azul institucional). El primer curso cargado
-es **Psicología de la Adultez**.
+estudio por curso. Pensada para repaso personal, con una identidad visual propia
+en **azul**. El primer curso cargado es **Psicología de la Adultez**.
 
 - **Frontend:** Vite + React + TypeScript + Tailwind CSS
 - **Backend:** Supabase (autenticación + base de datos PostgreSQL con RLS)
@@ -16,6 +15,8 @@ es **Psicología de la Adultez**.
 - Cursos con ícono y color, y guías de estudio escritas en **Markdown**
   (tablas, listas, citas, etc.).
 - Editor con **vista previa** en vivo para crear o editar tus propias guías.
+- **Flashcards** y **quiz interactivo** por guía para memorizar mejor.
+- Inicio de sesión con **Google, Apple o correo** (Supabase Auth).
 - Seguridad por filas (**RLS**): cualquier usuario autenticado puede **leer** el
   material; sólo el **propietario** puede editar o borrar su contenido.
 

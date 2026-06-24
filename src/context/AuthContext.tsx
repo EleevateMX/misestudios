@@ -20,6 +20,7 @@ interface AuthContextValue {
   signIn: (email: string, password: string) => Promise<void>
   signUp: (email: string, password: string, fullName: string) => Promise<SignUpResult>
   signOut: () => Promise<void>
+  signInWithProvider: (provider: 'google' | 'apple') => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined)
@@ -71,6 +72,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       async signOut() {
         await supabase.auth.signOut()
+      },
+      async signInWithProvider(provider) {
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider,
+          options: { redirectTo: `${window.location.origin}/` },
+        })
+        if (error) throw error
       },
     }),
     [session, loading],

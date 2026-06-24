@@ -79,7 +79,7 @@ export default function CoursePage() {
     <div className="animate-fade-in">
       <Link
         to="/"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-uvm-700"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-brand-700"
       >
         <ArrowLeft className="h-4 w-4" /> Mis cursos
       </Link>
@@ -93,7 +93,7 @@ export default function CoursePage() {
             <span>{course.icon || '📘'}</span>
           </div>
           <div>
-            <h1 className="text-3xl font-extrabold text-uvm-900">{course.title}</h1>
+            <h1 className="text-3xl font-extrabold text-brand-900">{course.title}</h1>
             {course.description && (
               <p className="mt-1.5 max-w-2xl text-slate-500">{course.description}</p>
             )}
@@ -112,7 +112,7 @@ export default function CoursePage() {
       </div>
 
       <div className="mt-8 flex items-center justify-between">
-        <h2 className="text-lg font-bold text-uvm-800">
+        <h2 className="text-lg font-bold text-brand-800">
           Guías de estudio{' '}
           <span className="ml-1 text-sm font-normal text-slate-400">({guides.length})</span>
         </h2>
@@ -142,11 +142,11 @@ export default function CoursePage() {
                 to={`/curso/${course.slug}/${guide.slug}`}
                 className="card group flex items-center gap-4 p-4 transition hover:shadow-card-hover"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-uvm-50 text-sm font-bold text-uvm-600">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-sm font-bold text-brand-600">
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate font-semibold text-uvm-900 group-hover:text-uvm-700">
+                  <h3 className="truncate font-semibold text-brand-900 group-hover:text-brand-700">
                     {guide.title}
                   </h3>
                   {guide.summary && (
@@ -162,7 +162,7 @@ export default function CoursePage() {
                     </div>
                   )}
                 </div>
-                <ChevronRight className="h-5 w-5 shrink-0 text-slate-300 transition group-hover:text-uvm-500" />
+                <ChevronRight className="h-5 w-5 shrink-0 text-slate-300 transition group-hover:text-brand-500" />
               </Link>
             </li>
           ))}

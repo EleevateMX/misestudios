@@ -1,13 +1,23 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Pencil, Trash2, Clock, FileText } from 'lucide-react'
+import { ArrowLeft, Pencil, Trash2, Clock, FileText, BookOpen, Layers, ListChecks } from 'lucide-react'
 import { getCourse, getGuide, deleteGuide } from '../lib/api'
 import type { Course, Guide } from '../lib/types'
 import { useAuth } from '../context/AuthContext'
 import { FullPageLoader } from '../components/Spinner'
 import EmptyState from '../components/EmptyState'
 import MarkdownView from '../components/MarkdownView'
+import Flashcards from '../components/Flashcards'
+import Quiz from '../components/Quiz'
 import ConfirmDialog from '../components/ConfirmDialog'
+
+function tabCls(active: boolean): string {
+  return `flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
+    active
+      ? 'border-brand-600 text-brand-700'
+      : 'border-transparent text-slate-500 hover:text-brand-700'
+  }`
+}
 
 export default function GuidePage() {
   const { slug, guideSlug } = useParams<{ slug: string; guideSlug: string }>()
@@ -20,6 +30,7 @@ export default function GuidePage() {
   const [notFound, setNotFound] = useState(false)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [tab, setTab] = useState<'lectura' | 'flashcards' | 'quiz'>('lectura')
 
   useEffect(() => {
     if (!slug || !guideSlug) return
@@ -86,14 +97,14 @@ export default function GuidePage() {
     <article className="animate-fade-in">
       <Link
         to={`/curso/${course.slug}`}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-uvm-700"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-brand-700"
       >
         <ArrowLeft className="h-4 w-4" /> {course.icon || '📘'} {course.title}
       </Link>
 
       <header className="mt-4 border-b border-slate-200 pb-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-uvm-900">
+          <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-brand-900">
             {guide.title}
           </h1>
           {isOwner && (
@@ -127,9 +138,46 @@ export default function GuidePage() {
         </div>
       </header>
 
-      <div className="mt-6 max-w-3xl">
-        <MarkdownView content={guide.content} />
-      </div>
+      {(() => {
+        const hasCards = (guide.flashcards?.length ?? 0) > 0
+        const hasQuiz = (guide.quiz?.length ?? 0) > 0
+        return (
+          <>
+            {(hasCards || hasQuiz) && (
+              <div className="mt-6 flex flex-wrap gap-1 border-b border-slate-200">
+                <button onClick={() => setTab('lectura')} className={tabCls(tab === 'lectura')}>
+                  <BookOpen className="h-4 w-4" /> Lectura
+                </button>
+                {hasCards && (
+                  <button
+                    onClick={() => setTab('flashcards')}
+                    className={tabCls(tab === 'flashcards')}
+                  >
+                    <Layers className="h-4 w-4" /> Flashcards ({guide.flashcards!.length})
+                  </button>
+                )}
+                {hasQuiz && (
+                  <button onClick={() => setTab('quiz')} className={tabCls(tab === 'quiz')}>
+                    <ListChecks className="h-4 w-4" /> Quiz ({guide.quiz!.length})
+                  </button>
+                )}
+              </div>
+            )}
+
+            <div className="mt-6">
+              {tab === 'flashcards' && hasCards ? (
+                <Flashcards cards={guide.flashcards!} />
+              ) : tab === 'quiz' && hasQuiz ? (
+                <Quiz questions={guide.quiz!} />
+              ) : (
+                <div className="max-w-3xl">
+                  <MarkdownView content={guide.content} />
+                </div>
+              )}
+            </div>
+          </>
+        )
+      })()}
 
       <ConfirmDialog
         open={confirmOpen}

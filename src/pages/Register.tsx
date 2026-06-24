@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, Lock, Mail, User } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import AuthShell from '../components/AuthShell'
 import Spinner from '../components/Spinner'
+import OAuthButtons from '../components/OAuthButtons'
 
 export default function Register() {
   const { signUp } = useAuth()
@@ -49,7 +50,7 @@ export default function Register() {
         title="¡Casi listo!"
         subtitle="Confirma tu correo para activar tu cuenta."
         footer={
-          <Link to="/login" className="font-semibold text-uvm-600 hover:text-uvm-800">
+          <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-800">
             Volver a iniciar sesión
           </Link>
         }
@@ -73,12 +74,13 @@ export default function Register() {
       footer={
         <>
           ¿Ya tienes cuenta?{' '}
-          <Link to="/login" className="font-semibold text-uvm-600 hover:text-uvm-800">
+          <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-800">
             Inicia sesión
           </Link>
         </>
       }
     >
+      <OAuthButtons onError={setError} />
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
           <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">

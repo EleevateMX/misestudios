@@ -23,7 +23,7 @@ export default function ConfirmDialog({
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-uvm-950/40 backdrop-blur-sm" onClick={onCancel} />
+      <div className="absolute inset-0 bg-brand-950/40 backdrop-blur-sm" onClick={onCancel} />
       <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-card-hover animate-fade-in">
         <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-red-100 text-red-600">
           <AlertTriangle className="h-5 w-5" />

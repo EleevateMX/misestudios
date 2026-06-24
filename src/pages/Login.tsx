@@ -4,6 +4,7 @@ import { AlertCircle, Lock, Mail } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import AuthShell from '../components/AuthShell'
 import Spinner from '../components/Spinner'
+import OAuthButtons from '../components/OAuthButtons'
 
 interface LocationState {
   from?: { pathname: string }
@@ -48,12 +49,13 @@ export default function Login() {
       footer={
         <>
           ¿No tienes cuenta?{' '}
-          <Link to="/registro" className="font-semibold text-uvm-600 hover:text-uvm-800">
+          <Link to="/registro" className="font-semibold text-brand-600 hover:text-brand-800">
             Crea una aquí
           </Link>
         </>
       }
     >
+      <OAuthButtons onError={setError} />
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
           <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
