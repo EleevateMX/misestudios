@@ -7,8 +7,8 @@
 // (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY) sin tocar el código.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const FALLBACK_SUPABASE_URL = '__SUPABASE_URL__'
-const FALLBACK_SUPABASE_ANON_KEY = '__SUPABASE_ANON_KEY__'
+const FALLBACK_SUPABASE_URL = 'https://nrrlbqkphnmwoifjqwpm.supabase.co'
+const FALLBACK_SUPABASE_ANON_KEY = 'sb_publishable_d3S40B6r2Je2RTlUGV_nbQ_btNFl3In'
 
 export const SUPABASE_URL =
   import.meta.env.VITE_SUPABASE_URL?.trim() || FALLBACK_SUPABASE_URL
