@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BookMarked, Plus, FileText, ArrowRight } from 'lucide-react'
-import { listCourses } from '../lib/api'
+import { BookMarked, Plus, FileText, ArrowRight, Sparkles } from 'lucide-react'
+import { listCourses, seedInitialContent } from '../lib/api'
 import type { Course } from '../lib/types'
-import { FullPageLoader } from '../components/Spinner'
+import Spinner, { FullPageLoader } from '../components/Spinner'
 import EmptyState from '../components/EmptyState'
 
 export default function Dashboard() {
   const [courses, setCourses] = useState<Course[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [seeding, setSeeding] = useState(false)
 
   useEffect(() => {
     listCourses()
@@ -17,6 +18,21 @@ export default function Dashboard() {
       .catch((e) => setError(e instanceof Error ? e.message : 'Error al cargar los cursos.'))
       .finally(() => setLoading(false))
   }, [])
+
+  async function handleSeed() {
+    setSeeding(true)
+    setError(null)
+    try {
+      await seedInitialContent()
+      setCourses(await listCourses())
+    } catch (e) {
+      setError(
+        e instanceof Error ? e.message : 'No se pudo cargar el contenido de ejemplo.',
+      )
+    } finally {
+      setSeeding(false)
+    }
+  }
 
   if (loading) return <FullPageLoader label="Cargando tus cursos…" />
 
@@ -45,13 +61,19 @@ export default function Dashboard() {
         <div className="mt-8">
           <EmptyState
             icon={<BookMarked className="h-7 w-7" />}
-            title="Aún no hay cursos"
-            description="Crea tu primer curso para empezar a organizar tus apuntes y guías de estudio."
+            title="Empieza tu repaso"
+            description="Carga el curso de Psicología de la Adultez con sus 4 guías de estudio, o crea uno nuevo desde cero con tus propios apuntes."
             action={
-              <Link to="/curso/nuevo" className="btn-primary">
-                <Plus className="h-4 w-4" />
-                Crear primer curso
-              </Link>
+              <div className="flex flex-col items-center gap-3 sm:flex-row">
+                <button className="btn-primary" onClick={handleSeed} disabled={seeding}>
+                  {seeding ? <Spinner className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
+                  {seeding ? 'Cargando guías…' : 'Cargar Psicología de la Adultez'}
+                </button>
+                <Link to="/curso/nuevo" className="btn-outline">
+                  <Plus className="h-4 w-4" />
+                  Crear curso vacío
+                </Link>
+              </div>
             }
           />
         </div>

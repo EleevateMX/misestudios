@@ -1,5 +1,6 @@
 import { supabase } from './supabase'
 import type { Course, Guide } from './types'
+import seedData from '../data/seed.json'
 
 // ── Cursos ───────────────────────────────────────────────────────────────────
 
@@ -110,6 +111,44 @@ export async function updateGuide(
 export async function deleteGuide(id: string): Promise<void> {
   const { error } = await supabase.from('guides').delete().eq('id', id)
   if (error) throw error
+}
+
+// ── Contenido inicial (auto-carga del curso de ejemplo) ──────────────────────────
+
+/**
+ * Carga el curso "Psicología de la Adultez" con sus guías desde src/data/seed.json.
+ * Es idempotente: omite el curso o las guías que ya existan. El contenido queda a
+ * nombre del usuario autenticado (created_by = auth.uid() por defecto en la BD),
+ * por lo que podrá editarlo.
+ */
+export async function seedInitialContent(): Promise<Course> {
+  let course = await getCourse(seedData.course.slug)
+  if (!course) {
+    course = await createCourse({
+      slug: seedData.course.slug,
+      title: seedData.course.title,
+      description: seedData.course.description,
+      icon: seedData.course.icon,
+      accent: seedData.course.accent,
+    })
+  }
+
+  const existing = await listGuides(course.id)
+  const existingSlugs = new Set(existing.map((g) => g.slug))
+
+  for (const g of seedData.guides) {
+    if (existingSlugs.has(g.slug)) continue
+    await createGuide({
+      course_id: course.id,
+      slug: g.slug,
+      title: g.title,
+      summary: g.summary,
+      content: g.content,
+      tags: g.tags,
+    })
+  }
+
+  return course
 }
 
 // ── Utilidades ─────────────────────────────────────────────────────────────────
